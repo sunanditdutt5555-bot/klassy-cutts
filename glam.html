@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klassy Cuts Studio</title>
+
+<style>
+body {
+ font-family: 'Poppins', sans-serif;
+ margin:0;
+ background: linear-gradient(to right, #ff9a9e, #fad0c4);
+}
+header {
+ background: linear-gradient(90deg, #667eea, #764ba2);
+ color:#fff;
+ padding:30px;
+ text-align:center;
+}
+.container {
+ max-width:1000px;
+ margin:20px auto;
+ background:#fff;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+button {
+ background: linear-gradient(90deg, #ff758c, #ff7eb3);
+ color:white;
+ border:none;
+ padding:12px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:16px;
+}
+.gallery {
+ display:grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap:15px;
+}
+.gallery img {
+ width:100%;
+ border-radius:12px;
+ height:200px;
+ object-fit:cover;
+}
+.hidden { display:none; }
+input, select {
+ width:100%;
+ padding:10px;
+ margin:10px 0;
+ border-radius:8px;
+ border:1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Klassy Cuts Studio ✂️</h1>
+<p>Style • Beauty • Confidence</p>
+</header>
+
+<!-- HOME SECTION -->
+<div class="container">
+<h2>Our Work</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+<img src="https://images.unsplash.com/photo-1500840216050-6ffa99d75160">
+<img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388">
+</div>
+
+<h3>📍 Address</h3>
+<p>CTM Gate No. 7, Kathua, Jammu & Kashmir</p>
+
+<button onclick="showForm()">Book Appointment</button>
+</div>
+
+<!-- FORM SECTION -->
+<div class="container hidden" id="formSection">
+<h2>Fill Your Details</h2>
+<form id="bookingForm">
+<input type="text" id="name" placeholder="Name" required>
+<input type="tel" id="phone" placeholder="Phone" required>
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+<select id="service">
+<option>Haircut</option>
+<option>Makeup</option>
+<option>Facial</option>
+<option>Bridal</option>
+</select>
+<button type="submit">Proceed to Payment</button>
+</form>
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="container hidden" id="paymentSection">
+<h2>💳 Pay ₹100 Advance</h2>
+<p>To confirm booking, pay ₹100</p>
+
+<img src="C:\Users\sunan\OneDrive\Desktop\abc.png" style="width:200px;border-radius:10px;">
+
+<p><b>UPI ID:</b> sunanditdutt5555-1@okhdfcbank</p>
+
+<ul>
+<li>Pay ₹100 before booking</li>
+<li>Take screenshot</li>
+<li>Show at salon</li>
+<li>Amount will be adjusted</li>
+</ul>
+
+<button onclick="confirmBooking()">I Have Paid</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="container">
+<h2>Owner Login</h2>
+<input type="password" id="adminPass" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div class="container hidden" id="adminPanel">
+<h2>Appointments</h2>
+<table border="1" width="100%" id="table">
+<thead>
+<tr>
+<th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Service</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script>
+let tempData = {};
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+function showForm(){
+ document.getElementById("formSection").classList.remove("hidden");
+ window.scrollTo(0,document.body.scrollHeight);
+}
+
+// Form submit → go to payment
+ document.getElementById("bookingForm").addEventListener("submit", function(e){
+ e.preventDefault();
+
+ tempData = {
+  name: name.value,
+  phone: phone.value,
+  date: date.value,
+  time: time.value,
+  service: service.value
+ };
+
+ document.getElementById("paymentSection").classList.remove("hidden");
+ window.scrollTo(0,document.body.scrollHeight);
+});
+
+// Confirm booking after payment
+function confirmBooking(){
+ appointments.push(tempData);
+ localStorage.setItem("appointments", JSON.stringify(appointments));
+ alert("Booking Confirmed!");
+ location.reload();
+}
+
+// Admin
+function login(){
+ if(adminPass.value === "admin123"){
+  document.getElementById("adminPanel").classList.remove("hidden");
+  renderTable();
+ }
+}
+
+function renderTable(){
+ let tbody = document.querySelector("#table tbody");
+ tbody.innerHTML = "";
+ appointments.forEach(a=>{
+  tbody.innerHTML += `<tr><td>${a.name}</td><td>${a.phone}</td><td>${a.date}</td><td>${a.time}</td><td>${a.service}</td></tr>`;
+ });
+}
+</script>
+
+</body>
+</html>
